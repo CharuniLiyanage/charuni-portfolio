@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -9,11 +8,12 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-function Hero() {
-  const titles = [
-    "Aspiring Software Engineer",
-  ];
+// Stable titles array outside the component
+const titles = [
+  "Aspiring Software Engineer",
+];
 
+function Hero() {
   const [displayText, setDisplayText] = useState("");
   const [titleIndex, setTitleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
