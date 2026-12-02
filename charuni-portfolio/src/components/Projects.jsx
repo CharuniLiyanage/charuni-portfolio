@@ -1,15 +1,3 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  ArrowUpRight,
-  X,
-  Code2,
-  Globe,
-  Smartphone,
-  PlayCircle,
-  ExternalLink,
-  Layers,
-  FileText,
-} from "lucide-react";
 
 const projects = [
   {
@@ -40,6 +28,7 @@ const projects = [
       },
     ],
   },
+
   {
     title: "CODEVERSE",
     category: "AI-Powered Full-Stack Web Application",
@@ -60,12 +49,17 @@ const projects = [
     ],
     image: "images/codeverse.png",
     links: [
+      // {
+      //   label: "Live Website",
+      //   url: "https://codeverse-olive-three.vercel.app/",
+      // },
       {
         label: "GitHub",
         url: "https://github.com/codeverse-learning/",
       },
     ],
   },
+
   {
     title: "Government Hospital Appointment Booking System",
     category: "Web Application",
@@ -86,6 +80,7 @@ const projects = [
       },
     ],
   },
+
   {
     title: "SolarIQ",
     category: "Final Year Group Project",
@@ -109,6 +104,7 @@ const projects = [
       },
     ],
   },
+
   {
     title: "HEC Awareness and Alert Application",
     category: "Desktop Application | University OOP Group Project",
@@ -133,6 +129,7 @@ const projects = [
       },
     ],
   },
+
   {
     title: "Learning Management System (LMS)",
     category: "Web Application",
@@ -149,6 +146,7 @@ const projects = [
       },
     ],
   },
+
   {
     title: "Royal Invites",
     category: "Wedding Invitation Maker",
@@ -179,6 +177,7 @@ const projects = [
       },
     ],
   },
+
   {
     title: "Restaurant App",
     category: "Frontend Web Application",
@@ -199,6 +198,7 @@ const projects = [
       },
     ],
   },
+
   {
     title: "University GPA Calculator",
     category: "Web Application",
@@ -221,71 +221,12 @@ const projects = [
   },
 ];
 
-function getLinkIcon(label) {
-  const text = label.toLowerCase();
-
-  if (text.includes("mobile")) return Smartphone;
-
-  if (text.includes("video")) return PlayCircle;
-
-  if (
-    text.includes("github") ||
-    text.includes("repository")
-  ) {
-    return Code2;
-  }
-
-  if (
-    text.includes("web") ||
-    text.includes("live")
-  ) {
-    return Globe;
-  }
-
-  return ExternalLink;
-}
-
 function Projects() {
-  const [selectedProject, setSelectedProject] = useState(null);
-
-  const dialogRef = useRef(null);
-  const triggerRef = useRef(null);
-  const closeButtonRef = useRef(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-
-    if (selectedProject && dialog && !dialog.open) {
-      dialog.showModal();
-      dialog.scrollTop = 0;
-      closeButtonRef.current?.focus();
-    }
-  }, [selectedProject]);
-
-  const openModal = (project, event) => {
-    triggerRef.current = event.currentTarget;
-    setSelectedProject(project);
-  };
-
-  const closeModal = () => {
-    dialogRef.current?.close();
-  };
-
-  const handleModalClose = () => {
-    setSelectedProject(null);
-    triggerRef.current?.focus();
-  };
-
   return (
-    <section
-      className="section projects-section"
-      id="projects"
-    >
+    <section className="section projects-section" id="projects">
       <div className="container">
         <div className="section-heading">
-          <p className="section-subtitle">
-            MY RECENT WORK
-          </p>
+          <p className="section-subtitle">MY RECENT WORK</p>
 
           <h2>
             Featured <span className="accent">Projects</span>
@@ -297,21 +238,15 @@ function Projects() {
           </p>
         </div>
 
-        {/* Project cards */}
-
         <div className="projects-grid">
           {projects.map((project) => (
             <article
-              className="project-card"
+              className={`project-card ${
+                project.featured ? "featured-project" : ""
+              }`}
               key={project.title}
             >
-              <button
-                type="button"
-                className="project-image project-image-trigger"
-                onClick={(event) => openModal(project, event)}
-                aria-label={`View details of ${project.title}`}
-                aria-haspopup="dialog"
-              >
+              <div className="project-image">
                 <img
                   src={`${import.meta.env.BASE_URL}${project.image}`}
                   alt={`${project.title} screenshot`}
@@ -331,14 +266,7 @@ function Projects() {
                 >
                   {project.status}
                 </span>
-
-                <span className="project-image-overlay">
-                  <span>
-                    View Project Details
-                    <ArrowUpRight size={18} />
-                  </span>
-                </span>
-              </button>
+              </div>
 
               <div className="project-details">
                 <p className="project-category">
@@ -351,13 +279,15 @@ function Projects() {
                   {project.description}
                 </p>
 
-                <div className="project-tags">
-                  {project.technologies.map((technology) => (
-                    <span key={technology}>
-                      {technology}
-                    </span>
-                  ))}
-                </div>
+                {project.technologies.length > 0 && (
+                  <div className="project-tags">
+                    {project.technologies.map((technology) => (
+                      <span key={technology}>
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 <div className="project-links">
                   {project.links.map((link) => (
@@ -375,150 +305,7 @@ function Projects() {
             </article>
           ))}
         </div>
-</div>
-
-      {/* Project details modal */}
-
-      <dialog
-        ref={dialogRef}
-        className="project-modal modern-project-modal"
-        aria-labelledby="project-modal-title"
-        onClose={handleModalClose}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            closeModal();
-          }
-        }}
-      >
-        {selectedProject && (
-          <div
-            className="project-modal-content"
-            key={selectedProject.title}
-          >
-            {/* Modal header */}
-
-            <div className="modern-modal-header">
-              <div>
-                <p className="modal-eyebrow">
-                  PROJECT DETAILS
-                </p>
-
-                <h2 id="project-modal-title">
-                  {selectedProject.title}
-                </h2>
-              </div>
-
-              <button
-                ref={closeButtonRef}
-                type="button"
-                className="modern-modal-close"
-                onClick={closeModal}
-                aria-label="Close project details"
-              >
-                <X size={22} />
-              </button>
-            </div>
-
-            {/* Project screenshot */}
-
-            <div className="project-modal-image">
-              <img
-                src={`${import.meta.env.BASE_URL}${selectedProject.image}`}
-                alt={`${selectedProject.title} screenshot`}
-                onError={(event) => {
-                  event.currentTarget.style.display = "none";
-                }}
-              />
-            </div>
-
-            <div className="modern-modal-body">
-              {/* Category and status */}
-
-              <div className="modal-project-meta">
-                <p className="project-category">
-                  {selectedProject.category}
-                </p>
-
-                <span
-                  className={`modal-status status-${selectedProject.statusType}`}
-                >
-                  {selectedProject.status}
-                </span>
-              </div>
-
-              {/* Project overview */}
-
-              <div className="modern-modal-section">
-                <h3>
-                  <FileText size={19} />
-                  About the Project
-                </h3>
-
-                <p>{selectedProject.description}</p>
-              </div>
-
-              {/* Technology stack */}
-
-              <div className="modern-modal-section">
-                <h3>
-                  <Layers size={19} />
-                  Technology Stack
-                </h3>
-
-                <div className="project-tags modal-tech-tags">
-                  {selectedProject.technologies.map(
-                    (technology) => (
-                      <span key={technology}>
-                        {technology}
-                      </span>
-                    )
-                  )}
-                </div>
-              </div>
-
-              {/* Project links */}
-
-              {selectedProject.links.length > 0 && (
-                <div className="modern-modal-section">
-                  <h3>
-                    <ExternalLink size={19} />
-                    Explore the Project
-                  </h3>
-
-                  <div className="modern-modal-links">
-                    {selectedProject.links.map((link) => {
-                      const LinkIcon = getLinkIcon(link.label);
-
-                      return (
-                        <a
-                          key={`${link.label}-${link.url}`}
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="modal-link-card"
-                        >
-                          <span className="modal-link-icon">
-                            <LinkIcon size={20} />
-                          </span>
-
-                          <span className="modal-link-label">
-                            {link.label}
-                          </span>
-
-                          <ArrowUpRight
-                            size={17}
-                            className="modal-link-arrow"
-                          />
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-      </dialog>
+      </div>
     </section>
   );
 }
