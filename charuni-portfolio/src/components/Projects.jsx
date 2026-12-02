@@ -1,4 +1,3 @@
-
 const projects = [
   {
     title: "SkillLink",
@@ -56,6 +55,34 @@ const projects = [
       {
         label: "GitHub",
         url: "https://github.com/codeverse-learning/",
+      },
+    ],
+  },
+
+  {
+    title: "Wishmas",
+    category: "Interactive Christmas Web Application",
+    status: "Completed & Deployed",
+    statusType: "completed",
+    description:
+      "A personal festive web development project designed to create a magical and interactive Christmas experience. Users can create personalized Christmas cards, decorate virtual Christmas trees, share surprise gifts, generate Christmas wishes, and send magical surprise links. Features an immersive 3D Christmas world, festive animations, an Advent calendar, and background music.",
+    technologies: [
+      "React",
+      "Vite",
+      "JavaScript",
+      "Tailwind CSS",
+      "Three.js",
+      "Framer Motion",
+    ],
+    image: "images/wishmas.jpg",
+    links: [
+      {
+        label: "Live Website",
+        url: "https://charuniliyanage.github.io/wishmas/",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/CharuniLiyanage/wishmas",
       },
     ],
   },
