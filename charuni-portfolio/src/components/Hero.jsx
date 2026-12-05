@@ -126,7 +126,7 @@ function Hero() {
         </h4>
 
         <p className="internship-status">
-          Available for Software Engineering Internship – February 2027
+          Available for Software Engineering Internship – March 2027
         </p>
 
         <p className="hero-description">

@@ -80,7 +80,7 @@ function About() {
             <div>
               <h4>Career Goal</h4>
               <p>Software Engineering Internship</p>
-              <span>Available from February 2027</span>
+              <span>Available from March 2027</span>
             </div>
           </div>
         </div>
