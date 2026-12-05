@@ -968,3 +968,31 @@ a {
     padding: 28px 18px;
   }
 }
+
+
+.experience-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.experience-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid #f97316;
+  border-radius: 8px;
+  color: #f97316;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.experience-link:hover {
+  background: #f97316;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
