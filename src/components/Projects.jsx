@@ -290,20 +290,26 @@ function Projects() {
   const baseUrl = import.meta.env.BASE_URL;
 
   function openDemo(event) {
-    const dialog = demoDialogRef.current;
+  const dialog = demoDialogRef.current;
 
-    // If the browser does not support native dialogs, the link
-    // opens the MP4 directly in a new tab.
-    if (!dialog || typeof dialog.showModal !== "function") {
-      return;
-    }
-
-    event.preventDefault();
-
-    if (!dialog.open) {
-      dialog.showModal();
-    }
+  if (!dialog || typeof dialog.showModal !== "function") {
+    return;
   }
+
+  event.preventDefault();
+
+  if (!dialog.open) {
+    dialog.showModal();
+  }
+
+  const video = demoVideoRef.current;
+
+  if (video) {
+    video.play().catch((error) => {
+      console.warn("Video playback could not start:", error);
+    });
+  }
+}
 
   function closeDemo() {
     demoDialogRef.current?.close();
