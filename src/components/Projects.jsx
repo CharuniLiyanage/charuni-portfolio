@@ -66,8 +66,8 @@ const projects = [
   {
     title: "CODEVERSE",
     category: "AI-Powered Full-Stack Web Application",
-    status: "Ongoing",
-    statusType: "ongoing",
+    status: "Completed & Deployed",
+    statusType: "completed",
     description:
       "A personal full-stack development project focused on creating an AI-powered programming learning platform. Designed to help learners explore programming courses, understand code through AI-powered explanations, practice in interactive coding environments, and track their learning progress. Includes secure authentication and personalized learning dashboards.",
     technologies: [
@@ -83,10 +83,10 @@ const projects = [
     ],
     image: "images/codeverse.png",
     links: [
-      // {
-      //   label: "Live Website",
-      //   url: "https://codeverse-olive-three.vercel.app/",
-      // },
+      {
+        label: "Live Website",
+        url: "https://codeverse-olive-three.vercel.app/",
+      },
       {
         label: "GitHub",
         url: "https://github.com/codeverse-learning/",
@@ -290,26 +290,26 @@ function Projects() {
   const baseUrl = import.meta.env.BASE_URL;
 
   function openDemo(event) {
-  const dialog = demoDialogRef.current;
+    const dialog = demoDialogRef.current;
 
-  if (!dialog || typeof dialog.showModal !== "function") {
-    return;
+    if (!dialog || typeof dialog.showModal !== "function") {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    const video = demoVideoRef.current;
+
+    if (video) {
+      video.play().catch((error) => {
+        console.warn("Video playback could not start:", error);
+      });
+    }
   }
-
-  event.preventDefault();
-
-  if (!dialog.open) {
-    dialog.showModal();
-  }
-
-  const video = demoVideoRef.current;
-
-  if (video) {
-    video.play().catch((error) => {
-      console.warn("Video playback could not start:", error);
-    });
-  }
-}
 
   function closeDemo() {
     demoDialogRef.current?.close();
@@ -399,7 +399,7 @@ function Projects() {
                       rel="noopener noreferrer"
                       aria-haspopup="dialog"
                     >
-                      Watch Demo <span aria-hidden="true">▶</span>
+                      Watch Demo <span aria-hidden="true">↗</span>
                     </a>
                   )}
 
@@ -419,7 +419,7 @@ function Projects() {
           ))}
         </div>
 
-        {/* Native video dialog: no LinkedIn post or extra dependency required. */}
+        {/* Native video dialog */}
         {demoProject && (
           <>
             <style>{`
