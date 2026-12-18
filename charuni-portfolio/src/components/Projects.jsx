@@ -1,4 +1,39 @@
+import { useRef } from "react";
+
 const projects = [
+  {
+    title: "Brew & Bloom",
+    category: "Full-Stack Web Application | Smart Cafe Management",
+    status: "Completed & Deployed",
+    statusType: "completed",
+    description:
+      "A personal full-stack project that modernizes cafe operations with smart table ordering, customizable menus, online reservations, live order tracking, digital service bells, billing, and QR digital receipts. Includes dedicated staff and admin portals for managing orders, tables, inventory, reviews, users, and reports.",
+    technologies: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Supabase",
+      "REST APIs",
+      "JWT",
+      "Docker",
+    ],
+    image: "images/Brew & Bloom.png",
+    demoVideo: "videos/Brew_and_Bloom_LinkedIn_Demo.mp4",
+    links: [
+      {
+        label: "Live Website",
+        url: "https://brew-and-bloom-dun.vercel.app",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/CharuniLiyanage/brew-and-bloom",
+      },
+    ],
+  },
+
   {
     title: "SkillLink",
     category: "Mobile Applications & Admin Web",
@@ -249,6 +284,39 @@ const projects = [
 ];
 
 function Projects() {
+  const demoDialogRef = useRef(null);
+  const demoVideoRef = useRef(null);
+  const demoProject = projects.find((project) => project.demoVideo);
+  const baseUrl = import.meta.env.BASE_URL;
+
+  function openDemo(event) {
+    const dialog = demoDialogRef.current;
+
+    // If the browser does not support native dialogs, the link
+    // opens the MP4 directly in a new tab.
+    if (!dialog || typeof dialog.showModal !== "function") {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+  }
+
+  function closeDemo() {
+    demoDialogRef.current?.close();
+  }
+
+  function pauseDemo() {
+    const video = demoVideoRef.current;
+
+    if (video) {
+      video.pause();
+    }
+  }
+
   return (
     <section className="section projects-section" id="projects">
       <div className="container">
@@ -317,6 +385,18 @@ function Projects() {
                 )}
 
                 <div className="project-links">
+                  {project.demoVideo && (
+                    <a
+                      href={`${baseUrl}${project.demoVideo}`}
+                      onClick={openDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-haspopup="dialog"
+                    >
+                      Watch Demo <span aria-hidden="true">▶</span>
+                    </a>
+                  )}
+
                   {project.links.map((link) => (
                     <a
                       key={`${link.label}-${link.url}`}
@@ -332,6 +412,121 @@ function Projects() {
             </article>
           ))}
         </div>
+
+        {/* Native video dialog: no LinkedIn post or extra dependency required. */}
+        {demoProject && (
+          <>
+            <style>{`
+              .portfolio-demo-dialog::backdrop {
+                background: rgba(5, 5, 8, 0.82);
+                backdrop-filter: blur(6px);
+              }
+
+              .portfolio-demo-dialog .demo-close-button:focus-visible,
+              .portfolio-demo-dialog a:focus-visible {
+                outline: 2px solid #fb923c;
+                outline-offset: 3px;
+              }
+            `}</style>
+
+            <dialog
+              ref={demoDialogRef}
+              className="portfolio-demo-dialog"
+              aria-labelledby="portfolio-demo-title"
+              onClose={pauseDemo}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) {
+                  closeDemo();
+                }
+              }}
+              style={{
+                width: "min(960px, calc(100vw - 24px))",
+                maxWidth: "none",
+                maxHeight: "calc(100vh - 32px)",
+                margin: "auto",
+                padding: 0,
+                border: "1px solid rgba(255, 255, 255, 0.14)",
+                borderRadius: "16px",
+                background: "#111114",
+                color: "#f8f8f8",
+                boxShadow: "0 24px 80px rgba(0, 0, 0, 0.45)",
+                overflow: "auto",
+              }}
+            >
+              <div style={{ padding: "16px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "12px",
+                    marginBottom: "12px",
+                  }}
+                >
+                  <h3
+                    id="portfolio-demo-title"
+                    style={{ margin: 0, fontSize: "1.1rem" }}
+                  >
+                    {demoProject.title} - Project Demo
+                  </h3>
+
+                  <button
+                    type="button"
+                    className="demo-close-button"
+                    onClick={closeDemo}
+                    aria-label="Close video"
+                    style={{
+                      padding: "7px 13px",
+                      border: "1px solid rgba(255, 255, 255, 0.2)",
+                      borderRadius: "8px",
+                      background: "#252528",
+                      color: "#fff",
+                      cursor: "pointer",
+                      font: "inherit",
+                    }}
+                  >
+                    Close
+                  </button>
+                </div>
+
+                <video
+                  ref={demoVideoRef}
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={`${baseUrl}${demoProject.image}`}
+                  src={`${baseUrl}${demoProject.demoVideo}`}
+                  aria-label="Brew and Bloom project walkthrough"
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    maxHeight: "68vh",
+                    aspectRatio: "16 / 9",
+                    background: "#000",
+                    borderRadius: "10px",
+                    objectFit: "contain",
+                  }}
+                >
+                  Your browser does not support HTML video.
+                </video>
+
+                <a
+                  href={`${baseUrl}${demoProject.demoVideo}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-block",
+                    marginTop: "12px",
+                    color: "#fdba74",
+                    fontSize: "0.875rem",
+                  }}
+                >
+                  Open video in a new tab
+                </a>
+              </div>
+            </dialog>
+          </>
+        )}
       </div>
     </section>
   );
