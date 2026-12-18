@@ -8,10 +8,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-// Stable titles array outside the component
-const titles = [
-  "Aspiring Software Engineer",
-];
+const titles = ["Aspiring Software Engineer"];
 
 function Hero() {
   const [displayText, setDisplayText] = useState("");
@@ -27,7 +24,7 @@ function Hero() {
     let delay = isDeleting ? 45 : 90;
 
     if (!isDeleting && displayText === currentTitle) {
-      delay = 1600;
+      delay = 2000;
     } else if (isDeleting && displayText === "") {
       delay = 400;
     }
@@ -37,7 +34,10 @@ function Hero() {
         setIsDeleting(true);
       } else if (isDeleting && displayText === "") {
         setIsDeleting(false);
-        setTitleIndex((previous) => (previous + 1) % titles.length);
+
+        setTitleIndex(
+          (previous) => (previous + 1) % titles.length
+        );
       } else {
         setDisplayText(
           currentTitle.substring(
@@ -75,12 +75,14 @@ function Hero() {
       }
     );
 
-    elements.forEach((element) => observer.observe(element));
+    elements.forEach((element) => {
+      observer.observe(element);
+    });
 
     return () => observer.disconnect();
   }, []);
 
-  // Mouse-follow orange glow
+  // Mouse-follow glow
   const handlePointerMove = (event) => {
     if (window.matchMedia("(hover: none)").matches) return;
 
@@ -111,6 +113,7 @@ function Hero() {
         <span className="floating-shape shape-three"></span>
       </div>
 
+      {/* Hero content */}
       <div className="hero-content">
         <p className="hero-greeting">HELLO, I'M</p>
 
@@ -120,36 +123,53 @@ function Hero() {
 
         <h2>Computer Science Undergraduate</h2>
 
-        <h4 className="typing-heading">
-          <span className="typing-text">{displayText}</span>
-          <span className="typing-cursor">|</span>
+        <h4
+          className="typing-heading"
+          aria-label={titles[titleIndex]}
+        >
+          <span className="typing-text" aria-hidden="true">
+            {displayText}
+          </span>
+
+          <span className="typing-cursor" aria-hidden="true">
+            |
+          </span>
         </h4>
 
-        <p className="internship-status">
-          Available for Software Engineering Internship – March 2027
-        </p>
-
+        {/* Introduction */}
         <p className="hero-description">
-          Passionate about building modern web and mobile applications.
-          I enjoy learning new technologies and turning ideas into
-          practical software solutions.
+          I'm a Computer Science undergraduate at the University
+          of Ruhuna, passionate about building modern web and
+          mobile applications. I enjoy turning real-world
+          problems into practical, efficient, and user-friendly
+          software solutions.
         </p>
 
+        {/* Internship availability */}
+        <p className="internship-status">
+          Open to Software Engineering Internships from March 2027
+        </p>
+
+        {/* Action buttons */}
         <div className="hero-buttons">
           <a href="#projects" className="btn btn-primary">
-            View My Projects <ArrowDown size={18} />
+            View My Projects
+            <ArrowDown size={18} />
           </a>
 
           <a
             href={`${import.meta.env.BASE_URL}Charuni-Hansika-CV.pdf`}
             className="btn btn-outline"
+            download="Charuni-Hansika-CV.pdf"
             target="_blank"
             rel="noreferrer"
           >
-            Download CV <Download size={18} />
+            Download CV
+            <Download size={18} />
           </a>
         </div>
 
+        {/* Social links */}
         <div className="social-links">
           <a
             href="https://github.com/CharuniLiyanage"
@@ -192,15 +212,20 @@ function Hero() {
         </div>
       </div>
 
+      {/* Profile image */}
       <div className="hero-image">
         <div className="image-frame">
           <img
             src={`${import.meta.env.BASE_URL}images/profile.png`}
             alt="Charuni Hansika"
+            fetchPriority="high"
           />
         </div>
 
-        <div className="image-decoration"></div>
+        {/* Circular ring with one rotating ball */}
+        <div className="image-decoration" aria-hidden="true">
+          <span className="orbit-ball accent"></span>
+        </div>
       </div>
     </section>
   );

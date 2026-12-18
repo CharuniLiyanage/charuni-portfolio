@@ -1,13 +1,19 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+
+import "../projects.css";
 
 const projects = [
+  // 01. Brew & Bloom
   {
     title: "Brew & Bloom",
     category: "Full-Stack Web Application | Smart Cafe Management",
     status: "Completed & Deployed",
     statusType: "completed",
+
     description:
       "A personal full-stack project that modernizes cafe operations with smart table ordering, customizable menus, online reservations, live order tracking, digital service bells, billing, and QR digital receipts. Includes dedicated staff and admin portals for managing orders, tables, inventory, reviews, users, and reports.",
+
     technologies: [
       "React",
       "Vite",
@@ -20,8 +26,11 @@ const projects = [
       "JWT",
       "Docker",
     ],
+
     image: "images/Brew & Bloom.png",
+
     demoVideo: "videos/Brew_and_Bloom_LinkedIn_Demo.mp4",
+
     links: [
       {
         label: "Live Website",
@@ -34,15 +43,25 @@ const projects = [
     ],
   },
 
+  // 02. SkillLink
   {
     title: "SkillLink",
     category: "Mobile Applications & Admin Web",
     status: "Completed & Deployed",
     statusType: "completed",
+
     description:
       "A personal software development project featuring separate customer and provider mobile applications and a React admin dashboard. Connects customers with trusted local service providers.",
-    technologies: ["Flutter", "React", "Spring Boot", "MySQL"],
+
+    technologies: [
+      "Flutter",
+      "React",
+      "Spring Boot",
+      "MySQL",
+    ],
+
     image: "images/skilllink.png",
+
     links: [
       {
         label: "Mobile Application",
@@ -63,13 +82,16 @@ const projects = [
     ],
   },
 
+  // 03. CODEVERSE
   {
     title: "CODEVERSE",
     category: "AI-Powered Full-Stack Web Application",
     status: "Completed & Deployed",
     statusType: "completed",
+
     description:
       "A personal full-stack development project focused on creating an AI-powered programming learning platform. Designed to help learners explore programming courses, understand code through AI-powered explanations, practice in interactive coding environments, and track their learning progress. Includes secure authentication and personalized learning dashboards.",
+
     technologies: [
       "React",
       "Vite",
@@ -81,7 +103,9 @@ const projects = [
       "JWT",
       "Google OAuth",
     ],
+
     image: "images/codeverse.png",
+
     links: [
       {
         label: "Live Website",
@@ -94,13 +118,16 @@ const projects = [
     ],
   },
 
+  // 04. Wishmas
   {
     title: "Wishmas",
     category: "Interactive Christmas Web Application",
     status: "Completed & Deployed",
     statusType: "completed",
+
     description:
       "A personal festive web development project designed to create a magical and interactive Christmas experience. Users can create personalized Christmas cards, decorate virtual Christmas trees, share surprise gifts, generate Christmas wishes, and send magical surprise links. Features an immersive 3D Christmas world, festive animations, an Advent calendar, and background music.",
+
     technologies: [
       "React",
       "Vite",
@@ -109,7 +136,9 @@ const projects = [
       "Three.js",
       "Framer Motion",
     ],
+
     image: "images/wishmas.jpg",
+
     links: [
       {
         label: "Live Website",
@@ -122,15 +151,25 @@ const projects = [
     ],
   },
 
+  // 05. Government Hospital Appointment Booking System
   {
     title: "Government Hospital Appointment Booking System",
     category: "Web Application",
     status: "Completed",
     statusType: "completed",
+
     description:
       "A personal project developed to improve my software development skills. A web-based system designed to help users manage and book appointments at government hospitals.",
-    technologies: ["HTML", "CSS", "JavaScript", "Python"],
+
+    technologies: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Python",
+    ],
+
     image: "images/hospital-booking.png",
+
     links: [
       {
         label: "GitHub",
@@ -143,13 +182,16 @@ const projects = [
     ],
   },
 
+  // 06. SolarIQ
   {
     title: "SolarIQ",
     category: "Final Year Group Project",
     status: "Ongoing",
     statusType: "ongoing",
+
     description:
       "A final-year university group project focused on developing a smart solar energy management system with solar planning, cost estimation, and real-time energy monitoring.",
+
     technologies: [
       "React",
       "Flutter",
@@ -158,7 +200,9 @@ const projects = [
       "ESP32",
       "MQTT",
     ],
+
     image: "images/solariq.png",
+
     links: [
       {
         label: "GitHub",
@@ -167,15 +211,24 @@ const projects = [
     ],
   },
 
+  // 07. HEC Awareness and Alert Application
   {
     title: "HEC Awareness and Alert Application",
     category: "Desktop Application | University OOP Group Project",
     status: "Group Project",
     statusType: "group",
+
     description:
       "A university group project developed as a desktop application to support human-elephant conflict awareness through map-based alerts, electric fence updates, incident reporting, and injured elephant reporting.",
-    technologies: ["Java Swing", "SQL", "Spring Boot"],
+
+    technologies: [
+      "Java Swing",
+      "SQL",
+      "Spring Boot",
+    ],
+
     image: "images/hec.png",
+
     links: [
       {
         label: "Frontend Repository",
@@ -192,15 +245,24 @@ const projects = [
     ],
   },
 
+  // 08. Learning Management System
   {
     title: "Learning Management System (LMS)",
     category: "Web Application",
     status: "Group Project",
     statusType: "group",
+
     description:
       "A university group project focused on developing a web-based Learning Management System using HTML, CSS, and JavaScript.",
-    technologies: ["HTML", "CSS", "JavaScript"],
+
+    technologies: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+    ],
+
     image: "images/lms.png",
+
     links: [
       {
         label: "LinkedIn Video Demo",
@@ -209,13 +271,16 @@ const projects = [
     ],
   },
 
+  // 09. Royal Invites
   {
     title: "Royal Invites",
     category: "Wedding Invitation Maker",
     status: "Completed",
     statusType: "completed",
+
     description:
       "A personal web development project for creating personalized digital wedding invitations with downloadable PNG and PDF designs.",
+
     technologies: [
       "PHP",
       "Laravel",
@@ -223,7 +288,9 @@ const projects = [
       "JavaScript",
       "Tailwind CSS",
     ],
+
     image: "images/royal-invites.png",
+
     links: [
       {
         label: "GitHub",
@@ -240,15 +307,24 @@ const projects = [
     ],
   },
 
+  // 10. Restaurant App
   {
     title: "Restaurant App",
     category: "Frontend Web Application",
     status: "Completed",
     statusType: "completed",
+
     description:
       "A personal frontend development project built with React and JavaScript to explore responsive web design and modern user interfaces.",
-    technologies: ["React", "JavaScript", "CSS"],
+
+    technologies: [
+      "React",
+      "JavaScript",
+      "CSS",
+    ],
+
     image: "images/restaurant.png",
+
     links: [
       {
         label: "GitHub",
@@ -261,15 +337,25 @@ const projects = [
     ],
   },
 
+  // 11. University GPA Calculator
   {
     title: "University GPA Calculator",
     category: "Web Application",
     status: "Completed",
     statusType: "completed",
+
     description:
       "A personal project developed to improve my programming and problem-solving skills. Helps university students calculate their academic GPA.",
-    technologies: ["HTML", "CSS", "JavaScript", "Python"],
+
+    technologies: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Python",
+    ],
+
     image: "images/gpa-calculator.png",
+
     links: [
       {
         label: "GitHub",
@@ -283,12 +369,55 @@ const projects = [
   },
 ];
 
+// Number of projects displayed initially
+const FEATURED_COUNT = 4;
+
 function Projects() {
+  const [expanded, setExpanded] = useState(false);
+
+  const projectsRef = useRef(null);
+  const firstExtraProjectRef = useRef(null);
+
   const demoDialogRef = useRef(null);
   const demoVideoRef = useRef(null);
-  const demoProject = projects.find((project) => project.demoVideo);
+
   const baseUrl = import.meta.env.BASE_URL;
 
+  const demoProject = projects.find(
+    (project) => project.demoVideo
+  );
+
+  const visibleProjects = expanded
+    ? projects
+    : projects.slice(0, FEATURED_COUNT);
+
+  // Explore More / Hide functionality
+  function toggleProjects() {
+    const nextExpanded = !expanded;
+
+    setExpanded(nextExpanded);
+
+    requestAnimationFrame(() => {
+      const target = nextExpanded
+        ? firstExtraProjectRef.current
+        : projectsRef.current;
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      target?.scrollIntoView({
+        behavior: reducedMotion ? "instant" : "smooth",
+        block: "start",
+      });
+
+      target?.focus({
+        preventScroll: true,
+      });
+    });
+  }
+
+  // Open project video
   function openDemo(event) {
     const dialog = demoDialogRef.current;
 
@@ -306,15 +435,20 @@ function Projects() {
 
     if (video) {
       video.play().catch((error) => {
-        console.warn("Video playback could not start:", error);
+        console.warn(
+          "Video playback could not start:",
+          error
+        );
       });
     }
   }
 
+  // Close project video
   function closeDemo() {
     demoDialogRef.current?.close();
   }
 
+  // Pause video when dialog closes
   function pauseDemo() {
     const video = demoVideoRef.current;
 
@@ -324,44 +458,72 @@ function Projects() {
   }
 
   return (
-    <section className="section projects-section" id="projects">
+    <section
+      className="section projects-section"
+      id="projects"
+      ref={projectsRef}
+      tabIndex={-1}
+    >
       <div className="container">
+
+        {/* Section heading */}
         <div className="section-heading">
-          <p className="section-subtitle">MY RECENT WORK</p>
+          <p className="section-subtitle">
+            MY RECENT WORK
+          </p>
 
           <h2>
-            Featured <span className="accent">Projects</span>
+            {expanded ? "All" : "Featured"}{" "}
+            <span className="accent">Projects</span>
           </h2>
 
           <p className="projects-intro">
-            A selection of projects I've developed while learning
-            and exploring software development.
+            A selection of projects showcasing my experience in
+            web development, mobile applications, and software
+            engineering.
           </p>
         </div>
 
-        <div className="projects-grid">
-          {projects.map((project) => (
+        {/* Project cards */}
+        <div
+          className="projects-grid"
+          id="project-grid"
+        >
+          {visibleProjects.map((project, index) => (
             <article
-              className={`project-card ${
-                project.featured ? "featured-project" : ""
-              }`}
               key={project.title}
+              ref={
+                index === FEATURED_COUNT
+                  ? firstExtraProjectRef
+                  : null
+              }
+              tabIndex={-1}
+              className={
+                index >= FEATURED_COUNT
+                  ? "project-card extra-project"
+                  : "project-card"
+              }
             >
+              {/* Project image */}
               <div className="project-image">
                 <img
-                  src={`${import.meta.env.BASE_URL}${project.image}`}
+                  src={`${baseUrl}${project.image}`}
                   alt={`${project.title} screenshot`}
                   loading="lazy"
                   decoding="async"
                   onError={(event) => {
-                    event.currentTarget.style.display = "none";
+                    event.currentTarget.hidden = true;
                   }}
                 />
 
-                <div className="image-placeholder">
+                <div
+                  className="image-placeholder"
+                  aria-hidden="true"
+                >
                   {project.title}
                 </div>
 
+                {/* Project status */}
                 <span
                   className={`project-status status-${project.statusType}`}
                 >
@@ -369,6 +531,7 @@ function Projects() {
                 </span>
               </div>
 
+              {/* Project information */}
               <div className="project-details">
                 <p className="project-category">
                   {project.category}
@@ -380,6 +543,7 @@ function Projects() {
                   {project.description}
                 </p>
 
+                {/* Technologies */}
                 {project.technologies.length > 0 && (
                   <div className="project-tags">
                     {project.technologies.map((technology) => (
@@ -390,6 +554,7 @@ function Projects() {
                   </div>
                 )}
 
+                {/* Project links */}
                 <div className="project-links">
                   {project.demoVideo && (
                     <a
@@ -399,7 +564,8 @@ function Projects() {
                       rel="noopener noreferrer"
                       aria-haspopup="dialog"
                     >
-                      Watch Demo <span aria-hidden="true">↗</span>
+                      Watch Demo
+                      <span aria-hidden="true">↗</span>
                     </a>
                   )}
 
@@ -410,7 +576,8 @@ function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {link.label} <span>↗</span>
+                      {link.label}
+                      <span aria-hidden="true">↗</span>
                     </a>
                   ))}
                 </div>
@@ -419,119 +586,93 @@ function Projects() {
           ))}
         </div>
 
-        {/* Native video dialog */}
-        {demoProject && (
-          <>
-            <style>{`
-              .portfolio-demo-dialog::backdrop {
-                background: rgba(5, 5, 8, 0.82);
-                backdrop-filter: blur(6px);
-              }
-
-              .portfolio-demo-dialog .demo-close-button:focus-visible,
-              .portfolio-demo-dialog a:focus-visible {
-                outline: 2px solid #fb923c;
-                outline-offset: 3px;
-              }
-            `}</style>
-
-            <dialog
-              ref={demoDialogRef}
-              className="portfolio-demo-dialog"
-              aria-labelledby="portfolio-demo-title"
-              onClose={pauseDemo}
-              onClick={(event) => {
-                if (event.target === event.currentTarget) {
-                  closeDemo();
-                }
-              }}
-              style={{
-                width: "min(960px, calc(100vw - 24px))",
-                maxWidth: "none",
-                maxHeight: "calc(100vh - 32px)",
-                margin: "auto",
-                padding: 0,
-                border: "1px solid rgba(255, 255, 255, 0.14)",
-                borderRadius: "16px",
-                background: "#111114",
-                color: "#f8f8f8",
-                boxShadow: "0 24px 80px rgba(0, 0, 0, 0.45)",
-                overflow: "auto",
-              }}
+        {/* Explore More / Hide button */}
+        {projects.length > FEATURED_COUNT && (
+          <div className="projects-toggle-wrapper">
+            <button
+              type="button"
+              className="projects-toggle-btn"
+              onClick={toggleProjects}
+              aria-expanded={expanded}
+              aria-controls="project-grid"
             >
-              <div style={{ padding: "16px" }}>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: "12px",
-                    marginBottom: "12px",
-                  }}
-                >
-                  <h3
-                    id="portfolio-demo-title"
-                    style={{ margin: 0, fontSize: "1.1rem" }}
-                  >
-                    {demoProject.title} - Project Demo
-                  </h3>
+              {expanded ? (
+                <>
+                  Hide
+                  <ChevronUp
+                    size={20}
+                    aria-hidden="true"
+                  />
+                </>
+              ) : (
+                <>
+                  Explore More
+                  <ChevronDown
+                    size={20}
+                    aria-hidden="true"
+                  />
+                </>
+              )}
+            </button>
+          </div>
+        )}
 
-                  <button
-                    type="button"
-                    className="demo-close-button"
-                    onClick={closeDemo}
-                    aria-label="Close video"
-                    style={{
-                      padding: "7px 13px",
-                      border: "1px solid rgba(255, 255, 255, 0.2)",
-                      borderRadius: "8px",
-                      background: "#252528",
-                      color: "#fff",
-                      cursor: "pointer",
-                      font: "inherit",
-                    }}
-                  >
-                    Close
-                  </button>
-                </div>
+        {/* Project video modal */}
+        {demoProject && (
+          <dialog
+            ref={demoDialogRef}
+            className="portfolio-demo-dialog"
+            aria-labelledby="portfolio-demo-title"
+            onClose={pauseDemo}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                closeDemo();
+              }
+            }}
+          >
+            <div className="demo-dialog-content">
 
-                <video
-                  ref={demoVideoRef}
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={`${baseUrl}${demoProject.image}`}
-                  src={`${baseUrl}${demoProject.demoVideo}`}
-                  aria-label="Brew and Bloom project walkthrough"
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    maxHeight: "68vh",
-                    aspectRatio: "16 / 9",
-                    background: "#000",
-                    borderRadius: "10px",
-                    objectFit: "contain",
-                  }}
-                >
-                  Your browser does not support HTML video.
-                </video>
+              {/* Video header */}
+              <div className="demo-dialog-header">
+                <h3 id="portfolio-demo-title">
+                  {demoProject.title} - Project Demo
+                </h3>
 
-                <a
-                  href={`${baseUrl}${demoProject.demoVideo}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-block",
-                    marginTop: "12px",
-                    color: "#fdba74",
-                    fontSize: "0.875rem",
-                  }}
+                <button
+                  type="button"
+                  className="demo-close-button"
+                  onClick={closeDemo}
+                  aria-label="Close video"
                 >
-                  Open video in a new tab
-                </a>
+                  Close
+                </button>
               </div>
-            </dialog>
-          </>
+
+              {/* Video player */}
+              <video
+                ref={demoVideoRef}
+                className="project-demo-video"
+                controls
+                playsInline
+                preload="none"
+                poster={`${baseUrl}${demoProject.image}`}
+                src={`${baseUrl}${demoProject.demoVideo}`}
+                aria-label={`${demoProject.title} project walkthrough`}
+              >
+                Your browser does not support HTML video.
+              </video>
+
+              {/* External video link */}
+              <a
+                className="demo-external-link"
+                href={`${baseUrl}${demoProject.demoVideo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open video in a new tab ↗
+              </a>
+            </div>
+          </dialog>
         )}
       </div>
     </section>
