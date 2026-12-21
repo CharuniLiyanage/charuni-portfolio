@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Code2 } from "lucide-react";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -20,11 +20,7 @@ function Header() {
     <header className="header">
       <nav className="navbar container">
         <a href="#home" className="logo">
-          <img
-            src="logo.png"
-            alt="Charuni Logo"
-            className="logo-image"
-          />
+          <Code2 className="logo-icon" />
           <span>
             Charuni<span className="accent">.</span>
           </span>

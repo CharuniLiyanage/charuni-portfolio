@@ -70,17 +70,13 @@ const experiences = [
 
 function Experience() {
   return (
-    <section
-      className="section experience-section"
-      id="experience"
-    >
+    <section className="section experience-section" id="experience">
       <div className="container">
         <div className="section-heading">
           <p className="section-subtitle">MY JOURNEY</p>
 
           <h2>
-            Experience &{" "}
-            <span className="accent">Activities</span>
+            Experience & <span className="accent">Activities</span>
           </h2>
 
           <p className="experience-intro">
@@ -100,9 +96,7 @@ function Experience() {
               </div>
 
               <div className="experience-content">
-                <p className="experience-type">
-                  {item.type}
-                </p>
+                <p className="experience-type">{item.type}</p>
 
                 <h3>{item.title}</h3>
 
@@ -122,50 +116,21 @@ function Experience() {
                   {item.description}
                 </p>
 
-                {/* Experience Links */}
-                {Array.isArray(item.links) &&
-                  item.links.length > 0 && (
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        alignItems: "center",
-                        gap: "12px",
-                        marginTop: "18px",
-                        visibility: "visible",
-                        opacity: 1,
-                      }}
-                    >
-                      {item.links.map((link) => (
-                        <a
-                          key={link.label}
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            gap: "6px",
-                            padding: "10px 16px",
-                            border: "1px solid #f97316",
-                            borderRadius: "8px",
-                            color: "#f97316",
-                            background: "transparent",
-                            fontSize: "13px",
-                            fontWeight: 600,
-                            textDecoration: "none",
-                            cursor: "pointer",
-                            visibility: "visible",
-                            opacity: 1,
-                          }}
-                        >
-                          {link.label}
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      ))}
-                    </div>
-                  )}
+                {item.links?.length > 0 && (
+                  <div className="experience-links">
+                    {item.links.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
           ))}

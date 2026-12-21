@@ -24,8 +24,8 @@ body {
   position: relative;
   isolation: isolate;
 
-  background: #0b0f19;
-  color: #f5f5f5;
+  background: #0A1428;
+  color: #F8FAFC;
   font-family: 'Inter', sans-serif;
 }
 
@@ -45,7 +45,7 @@ img {
 }
 
 .accent {
-  color: #f28c28;
+  color: #3B82F6;
 }
 
 .section {
@@ -64,7 +64,7 @@ img {
 
 .section-subtitle,
 .hero-greeting {
-  color: #f28c28;
+  color: #3B82F6;
   letter-spacing: 3px;
   font-size: 13px;
   font-weight: 700;
@@ -79,8 +79,8 @@ img {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #0b0f19;
-  border-bottom: 1px solid #202637;
+  background: #0A1428;
+  border-bottom: 1px solid #172B4A;
 }
 
 .navbar {
@@ -97,18 +97,18 @@ img {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  flex-shrink: 0;
-  color: #ffffff;
-  font-family: 'Poppins', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
 }
 
-.logo-image {
-  width: 45px;
-  height: 45px;
-  object-fit: contain;
-  display: block;
+.logo-icon {
+  width: 28px;
+  height: 28px;
+  color: #38BDF8;
+  stroke-width: 2.3;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover .logo-icon {
+  transform: scale(1.1);
 }
 
 .nav-links {
@@ -129,7 +129,7 @@ img {
 }
 
 .nav-links a:hover {
-  color: #f28c28;
+  color: #3B82F6;
 }
 
 .menu-toggle {
@@ -207,22 +207,22 @@ img {
 }
 
 .btn-primary {
-  background: #f28c28;
+  background: #3B82F6;
   color: #111;
 }
 
 .btn-primary:hover {
-  background: #ffab52;
-  box-shadow: 0 8px 20px rgba(242, 140, 40, 0.3);
+  background: #60A5FA;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
 }
 
 .btn-outline {
-  border: 1px solid #f28c28;
-  color: #f28c28;
+  border: 1px solid #3B82F6;
+  color: #3B82F6;
 }
 
 .btn-outline:hover {
-  background: #f28c28;
+  background: #3B82F6;
   color: #111;
 }
 
@@ -238,7 +238,7 @@ img {
 }
 
 .social-links a:hover {
-  color: #f28c28;
+  color: #3B82F6;
   transform: translateY(-5px) scale(1.1);
 }
 
@@ -260,8 +260,8 @@ img {
 }
 
 .linkedin-icon:hover {
-  color: #f28c28;
-  border-color: #f28c28;
+  color: #3B82F6;
+  border-color: #3B82F6;
   transform: translateY(-3px);
 }
 
@@ -272,7 +272,7 @@ img {
   margin-bottom: 20px;
   font-size: 19px;
   font-weight: 600;
-  color: #f28c28;
+  color: #3B82F6;
 }
 
 .typing-text {
@@ -281,7 +281,7 @@ img {
 
 .typing-cursor {
   display: inline-block;
-  color: #f28c28;
+  color: #3B82F6;
   font-weight: 400;
   margin-left: 3px;
   animation: cursorBlink 0.8s infinite;
@@ -315,13 +315,13 @@ img {
 .image-frame {
   width: 320px;
   height: 320px;
-  border: 4px solid #f28c28;
+  border: 4px solid #3B82F6;
   border-radius: 50%;
   overflow: hidden;
   position: relative;
   z-index: 2;
-  background: #171e2d;
-  box-shadow: 0 0 25px rgba(242, 140, 40, 0.25);
+  background: #111E35;
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
   animation: profileFloat 5s ease-in-out infinite;
 }
 
@@ -338,7 +338,7 @@ img {
   position: absolute;
   width: 340px;
   height: 340px;
-  border: 2px solid rgba(242, 140, 40, 0.5);
+  border: 2px solid rgba(59, 130, 246, 0.5);
   border-radius: 50%;
   top: 5px;
   left: 5px;
@@ -385,11 +385,11 @@ img {
 
   background: linear-gradient(
     135deg,
-    rgba(242, 140, 40, 0.20),
-    rgba(242, 140, 40, 0.04)
+    rgba(59, 130, 246, 0.20),
+    rgba(56, 189, 248, 0.04)
   );
 
-  border: 1px solid rgba(242, 140, 40, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.15);
   filter: blur(1px);
 }
 
@@ -459,7 +459,7 @@ img {
 
   background: radial-gradient(
     350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(242, 140, 40, 0.14),
+    rgba(56, 189, 248, 0.14),
     transparent 75%
   );
 }
@@ -496,13 +496,13 @@ img {
   display: flex;
   gap: 18px;
   padding: 22px;
-  background: #141b29;
-  border: 1px solid #252e40;
+  background: #111E35;
+  border: 1px solid #263B5B;
   border-radius: 10px;
 }
 
 .info-card svg {
-  color: #f28c28;
+  color: #3B82F6;
   width: 28px;
   height: 28px;
   flex-shrink: 0;
@@ -530,17 +530,23 @@ img {
    Experience + Certifications + Education
 ===================================== */
 
-/* Experience */
+
+/* =====================================
+   EXPERIENCE SECTION
+   Midnight Navy + Blue + Cyan Theme
+===================================== */
 
 .experience-section {
-  background: #101624;
+  background: #0A1428;
 }
 
 .experience-intro {
-  color: #a6adbb;
+  color: #A6B1C5;
   margin-top: 15px;
   line-height: 1.7;
 }
+
+/* Timeline */
 
 .experience-timeline {
   max-width: 850px;
@@ -555,8 +561,15 @@ img {
   top: 10px;
   bottom: 10px;
   width: 2px;
-  background: #303b50;
+  background: linear-gradient(
+    to bottom,
+    #38BDF8,
+    #3B82F6,
+    #263B5B
+  );
 }
+
+/* Timeline Card */
 
 .experience-card {
   position: relative;
@@ -564,88 +577,204 @@ img {
   margin-bottom: 30px;
 }
 
+/* Timeline Marker */
+
 .experience-marker {
   position: absolute;
   left: 0;
   top: 28px;
   width: 22px;
   height: 22px;
-  background: #101624;
-  border: 2px solid #f28c28;
+  background: #0A1428;
+  border: 2px solid #38BDF8;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
 }
 
 .experience-marker span {
   width: 8px;
   height: 8px;
-  background: #f28c28;
+  background: #38BDF8;
   border-radius: 50%;
 }
 
+/* Experience Card Content */
+
 .experience-content {
-  background: #171f2f;
-  border: 1px solid #283247;
+  background: #111E35;
+  border: 1px solid #263B5B;
   border-radius: 12px;
   padding: 25px;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .experience-content:hover {
   transform: translateY(-4px);
-  border-color: #f28c28;
+  border-color: #38BDF8;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
+/* Experience Type */
+
 .experience-type {
-  color: #f28c28;
+  color: #38BDF8;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-bottom: 12px;
 }
 
+/* Job Title */
+
 .experience-content h3 {
   font-family: 'Poppins', sans-serif;
   font-size: 21px;
+  color: #F8FAFC;
   margin-bottom: 7px;
 }
 
+/* Organization */
+
 .experience-content h4 {
-  color: #d7dce5;
+  color: #CBD5E1;
   font-size: 15px;
   margin-bottom: 7px;
 }
 
+/* Location */
+
 .experience-location {
-  color: #929bad;
+  color: #94A3B8;
   font-size: 13px;
   margin-bottom: 12px;
 }
 
+/* Employment Period */
+
 .experience-period {
   display: inline-block;
-  background: #242e40;
-  color: #f28c28;
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.20);
+  color: #38BDF8;
   padding: 7px 11px;
   border-radius: 5px;
   font-size: 12px;
+  font-weight: 600;
   margin-bottom: 15px;
 }
 
+/* Description */
+
 .experience-description {
-  color: #a6adbb;
+  color: #A6B1C5;
   font-size: 14px;
   line-height: 1.8;
 }
 
+/* Experience Links */
+
+.experience-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.experience-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid #38BDF8;
+  border-radius: 9px;
+  color: #38BDF8;
+  background: rgba(56, 189, 248, 0.04);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.experience-links a:hover {
+  color: #0A1428;
+  background: #38BDF8;
+  border-color: #38BDF8;
+  box-shadow: 0 5px 18px rgba(56, 189, 248, 0.2);
+  transform: translateY(-3px);
+}
+
+.experience-links a span {
+  font-size: 15px;
+  transition: transform 0.3s ease;
+}
+
+.experience-links a:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* =====================================
+   EXPERIENCE RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+  .experience-card {
+    padding-left: 32px;
+  }
+
+  .experience-content {
+    padding: 18px;
+  }
+
+  .experience-content h3 {
+    font-size: 18px;
+  }
+
+  .experience-links {
+    gap: 10px;
+  }
+
+  .experience-links a {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .experience-content {
+    padding: 16px;
+  }
+
+  .experience-period {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+
+  .experience-description {
+    font-size: 13px;
+  }
+
+  .experience-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .experience-links a {
+    width: 100%;
+  }
+}
+
+
 /* Certifications */
 
 .certifications-section {
-  background: #0c1220;
+  background: #0A1428;
 }
 
 .certifications-intro {
@@ -667,22 +796,22 @@ img {
   align-items: flex-start;
   gap: 18px;
   padding: 25px;
-  background: #171f2f;
-  border: 1px solid #283247;
+  background: #111E35;
+  border: 1px solid #263B5B;
   border-radius: 12px;
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .certification-card:hover {
   transform: translateY(-4px);
-  border-color: #f28c28;
+  border-color: #3B82F6;
 }
 
 .certification-icon {
   min-width: 50px;
   height: 50px;
-  background: rgba(242, 140, 40, 0.12);
-  color: #f28c28;
+  background: rgba(59, 130, 246, 0.12);
+  color: #3B82F6;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -722,9 +851,9 @@ img {
   justify-content: center;
   gap: 10px;
   padding: 13px 24px;
-  background: #f28c28;
+  background: #3B82F6;
   color: #111;
-  border: 1px solid #f28c28;
+  border: 1px solid #3B82F6;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 600;
@@ -732,15 +861,15 @@ img {
 }
 
 .certifications-link:hover {
-  background: #ffab52;
-  border-color: #ffab52;
+  background: #60A5FA;
+  border-color: #60A5FA;
   transform: translateY(-3px);
 }
 
 /* Education */
 
 .education-section {
-  background: #101624;
+  background: #0F1B31;
 }
 
 .education-intro {
@@ -761,8 +890,8 @@ img {
   display: flex;
   gap: 18px;
   padding: 25px;
-  background: #171f2f;
-  border: 1px solid #283247;
+  background: #111E35;
+  border: 1px solid #263B5B;
   border-radius: 12px;
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
@@ -773,14 +902,14 @@ img {
 
 .education-card:hover {
   transform: translateY(-4px);
-  border-color: #f28c28;
+  border-color: #3B82F6;
 }
 
 .education-icon {
   min-width: 50px;
   height: 50px;
-  background: rgba(242, 140, 40, 0.12);
-  color: #f28c28;
+  background: rgba(59, 130, 246, 0.12);
+  color: #3B82F6;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -792,7 +921,7 @@ img {
 }
 
 .education-period {
-  color: #f28c28;
+  color: #3B82F6;
   font-size: 12px;
   font-weight: 600;
 }
@@ -817,7 +946,7 @@ img {
 .education-result {
   display: inline-block;
   margin-top: 12px;
-  color: #f28c28;
+  color: #3B82F6;
   font-size: 13px;
   font-weight: 600;
 }
@@ -827,7 +956,7 @@ img {
 ===================================== */
 
 .contact-section {
-  background: #0c1220;
+  background: #0A1428;
 }
 
 .contact-intro {
@@ -850,8 +979,8 @@ img {
   align-items: center;
   gap: 18px;
   padding: 22px;
-  background: #171f2f;
-  border: 1px solid #283247;
+  background: #111E35;
+  border: 1px solid #263B5B;
   border-radius: 12px;
   text-decoration: none;
   transition: transform 0.3s ease, border-color 0.3s ease;
@@ -859,7 +988,7 @@ img {
 
 .contact-card:hover {
   transform: translateY(-4px);
-  border-color: #f28c28;
+  border-color: #3B82F6;
 }
 
 .contact-icon {
@@ -868,16 +997,16 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #f28c28;
-  background: rgba(242, 140, 40, 0.12);
+  color: #3B82F6;
+  background: rgba(59, 130, 246, 0.12);
   border-radius: 10px;
 }
 
 .linkedin-text-icon {
   font-size: 22px;
   font-weight: 700;
-  color: #f28c28;
-  border: 2px solid #f28c28;
+  color: #3B82F6;
+  border: 2px solid #3B82F6;
   border-radius: 4px;
   width: 23px;
   height: 23px;
@@ -904,8 +1033,8 @@ img {
   margin: 50px auto 0;
   padding: 35px 20px;
   text-align: center;
-  background: #171f2f;
-  border: 1px solid #283247;
+  background: #111E35;
+  border: 1px solid #263B5B;
   border-radius: 12px;
 }
 
@@ -938,12 +1067,12 @@ body::before {
   pointer-events: none;
 
   background-image:
-    radial-gradient(circle, rgba(242, 140, 40, 0.55) 0 5px, transparent 7px),
-    radial-gradient(circle, rgba(242, 140, 40, 0.38) 0 8px, transparent 11px),
-    radial-gradient(circle, rgba(242, 140, 40, 0.45) 0 4px, transparent 6px),
-    radial-gradient(circle, rgba(242, 140, 40, 0.32) 0 6px, transparent 9px),
-    radial-gradient(circle, rgba(242, 140, 40, 0.40) 0 5px, transparent 8px),
-    radial-gradient(circle, rgba(242, 140, 40, 0.30) 0 7px, transparent 10px);
+    radial-gradient(circle, rgba(59, 130, 246, 0.55) 0 5px, transparent 7px),
+    radial-gradient(circle, rgba(56, 189, 248, 0.38) 0 8px, transparent 11px),
+    radial-gradient(circle, rgba(56, 189, 248, 0.45) 0 4px, transparent 6px),
+    radial-gradient(circle, rgba(56, 189, 248, 0.32) 0 6px, transparent 9px),
+    radial-gradient(circle, rgba(59, 130, 246, 0.40) 0 5px, transparent 8px),
+    radial-gradient(circle, rgba(56, 189, 248, 0.30) 0 7px, transparent 10px);
 
   background-size:
     280px 300px,
@@ -1064,10 +1193,10 @@ body::before {
     width: 42px;
     height: 42px;
     font-size: 24px;
-    border: 1px solid #283247;
+    border: 1px solid #263B5B;
     border-radius: 6px;
-    background: #171f2f;
-    color: #f28c28;
+    background: #111E35;
+    color: #3B82F6;
     cursor: pointer;
   }
 
@@ -1083,9 +1212,9 @@ body::before {
     gap: 0;
 
     padding: 10px 0;
-    background: #141b29;
-    border: 1px solid #283247;
-    border-top: 2px solid #f28c28;
+    background: #111E35;
+    border: 1px solid #263B5B;
+    border-top: 2px solid #3B82F6;
     border-radius: 0 0 10px 10px;
 
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
@@ -1106,8 +1235,8 @@ body::before {
   }
 
   .nav-links a:hover {
-    background: #202a3b;
-    color: #f28c28;
+    background: #172B4A;
+    color: #3B82F6;
   }
 }
 

@@ -1,768 +1,242 @@
 /* =====================================
-   1. PROJECTS SECTION
+   PROJECTS SECTION — MIDNIGHT VIOLET
 ===================================== */
 
 #projects {
+  --projects-bg: #0A1428;
+  --projects-card: #111E35;
+  --projects-card-soft: #172B4A;
+  --projects-border: #263B5B;
+  --projects-blue: #3B82F6;
+  --projects-cyan: #38BDF8;
+  --projects-text: #F8FAFC;
+  --projects-muted: #B7C7E0;
   position: relative;
-  background: #0b0f19;
+  background: var(--projects-bg);
   scroll-margin-top: 20px;
 }
 
-#projects:focus {
-  outline: none;
-}
-
-#projects .section-heading {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
+#projects:focus, #projects .project-card:focus { outline: none; }
+#projects .section-heading { text-align: center; margin-bottom: 50px; }
 #projects .projects-intro {
-  max-width: 650px;
-  margin: 16px auto 0;
-
-  color: #a6adbb;
-
-  font-size: 15px;
-  line-height: 1.8;
+  max-width: 650px; margin: 16px auto 0; color: var(--projects-muted);
+  font-size: 15px; line-height: 1.8;
 }
 
-
-/* =====================================
-   2. PROJECTS GRID
-===================================== */
-
+/* Projects grid */
 #projects .projects-grid {
-  display: grid;
-
-  grid-template-columns: repeat(
-    2,
-    minmax(0, 1fr)
-  );
-
-  gap: 28px;
-  align-items: stretch;
-  width: 100%;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px; align-items: stretch; width: 100%;
 }
 
-
-/* =====================================
-   3. PROJECT CARD
-===================================== */
-
+/* Project card */
 #projects .project-card {
-  display: flex;
-  flex-direction: column;
-
-  min-width: 0;
-  height: 100%;
-
-  background: #141b29;
-
-  border: 1px solid #252e40;
-  border-radius: 14px;
-
-  overflow: hidden;
-
-  scroll-margin-top: 20px;
-
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+  display: flex; flex-direction: column; min-width: 0; height: 100%;
+  background: var(--projects-card); border: 1px solid var(--projects-border);
+  border-radius: 14px; overflow: hidden; scroll-margin-top: 20px;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
 }
-
 #projects .project-card:hover {
-  transform: translateY(-6px);
-
-  border-color: #f28c28;
-
-  box-shadow:
-    0 15px 35px rgba(0, 0, 0, 0.3),
-    0 0 20px rgba(242, 140, 40, 0.05);
+  transform: translateY(-6px); border-color: var(--projects-blue);
+  box-shadow: 0 15px 35px rgba(0,0,0,.3), 0 0 20px rgba(59,130,246,.10);
 }
 
-#projects .project-card:focus {
-  outline: none;
-}
-
-
-/* =====================================
-   4. PROJECT IMAGE
-===================================== */
-
+/* Project image */
 #projects .project-image {
-  position: relative;
-
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-
-  background: #202a3b;
-
-  overflow: hidden;
+  position: relative; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  background: #172B4A; overflow: hidden;
 }
-
 #projects .project-image::after {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  z-index: 2;
-  pointer-events: none;
-
-  background: linear-gradient(
-    to top,
-    rgba(11, 15, 25, 0.25),
-    transparent 45%
-  );
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(to top, rgba(12,12,13,.25), transparent 45%);
 }
-
 #projects .project-image img {
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  position: absolute;
-  inset: 0;
-
-  z-index: 1;
-
-  object-fit: cover;
-  object-position: center;
-
-  transition: transform 0.5s ease;
+  display: block; width: 100%; height: 100%; position: absolute; inset: 0;
+  z-index: 1; object-fit: cover; object-position: center;
+  transition: transform .5s ease;
 }
-
-#projects .project-image img[hidden] {
-  display: none;
-}
-
-#projects .project-card:hover .project-image img {
-  transform: scale(1.05);
-}
-
-
-/* Image fallback */
-
+#projects .project-image img[hidden] { display: none; }
+#projects .project-card:hover .project-image img { transform: scale(1.05); }
 #projects .image-placeholder {
-  position: absolute;
-  inset: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 25px;
-
-  color: #a6adbb;
-
-  font-family: "Poppins", sans-serif;
-  font-size: 22px;
-  font-weight: 600;
-
-  text-align: center;
-
-  z-index: 0;
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 25px; color: var(--projects-muted); font-family: "Poppins", sans-serif;
+  font-size: 22px; font-weight: 600; text-align: center; z-index: 0;
 }
 
-
-/* =====================================
-   5. PROJECT STATUS
-===================================== */
-
+/* Project status */
 #projects .project-status {
-  position: absolute;
-
-  top: 14px;
-  right: 14px;
-
-  z-index: 3;
-
-  padding: 7px 12px;
-  border-radius: 5px;
-
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.4;
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  padding: 7px 12px; border-radius: 5px; font-size: 11px;
+  font-weight: 700; line-height: 1.4;
 }
-
-#projects .status-completed {
-  background: #f28c28;
-  color: #111;
-}
-
+#projects .status-completed { background: var(--projects-blue); color: #0A1428; }
 #projects .status-ongoing {
-  background: #234b69;
-  color: #8fd3ff;
-
-  border: 1px solid #367ba8;
+  background: #172B4A; color: #38BDF8; border: 1px solid #28558A;
 }
-
 #projects .status-group {
-  background: #30394b;
-  color: #d6dce7;
-  border: 1px solid #46536a;
+  background: #1B3555; color: #C7D7EA; border: 1px solid #3B5678;
 }
 
-
-/* =====================================
-   6. PROJECT DETAILS
-===================================== */
-
-#projects .project-details {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-
-  padding: 26px;
-}
-
+/* Project details */
+#projects .project-details { display: flex; flex-direction: column; flex: 1; padding: 26px; }
 #projects .project-category {
-  color: #f28c28;
-
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.6;
-
-  letter-spacing: 0.4px;
-
-  margin-bottom: 9px;
+  color: var(--projects-blue); font-size: 12px; font-weight: 600;
+  line-height: 1.6; letter-spacing: .4px; margin-bottom: 9px;
 }
-
 #projects .project-details h3 {
-  font-family: "Poppins", sans-serif;
-
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.4;
-
-  color: #f5f5f5;
-
-  margin-bottom: 14px;
-
-  transition: color 0.3s ease;
+  font-family: "Poppins", sans-serif; font-size: 22px; font-weight: 600;
+  line-height: 1.4; color: var(--projects-text); margin-bottom: 14px;
+  transition: color .3s ease;
 }
-
-#projects .project-card:hover h3 {
-  color: #f28c28;
-}
-
+#projects .project-card:hover h3 { color: var(--projects-blue-light); }
 #projects .project-description {
-  color: #a6adbb;
-
-  font-size: 14px;
-  line-height: 1.85;
-
-  margin-bottom: 22px;
+  color: var(--projects-muted); font-size: 14px; line-height: 1.85; margin-bottom: 22px;
 }
 
-
-/* =====================================
-   7. TECHNOLOGY TAGS
-===================================== */
-
-#projects .project-tags {
-  display: flex;
-  flex-wrap: wrap;
-
-  gap: 8px;
-
-  margin-bottom: 24px;
-}
-
+/* Technology tags */
+#projects .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 #projects .project-tags span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 7px 12px;
-
-  background: #1d2738;
-
-  color: #c5cad5;
-
-  border: 1px solid #303b50;
-  border-radius: 6px;
-
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.3;
-
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 7px 12px; background: #172B4A; color: #C7D7EA;
+  border: 1px solid #344B6B; border-radius: 6px; font-size: 12px;
+  font-weight: 500; line-height: 1.3;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
 }
-
 #projects .project-tags span:hover {
-  color: #f28c28;
-
-  border-color: rgba(242, 140, 40, 0.45);
-
-  background: rgba(242, 140, 40, 0.08);
+  color: var(--projects-blue-light); border-color: rgba(59,130,246,.5);
+  background: rgba(59,130,246,.10);
 }
 
-
-/* =====================================
-   8. PROJECT LINKS
-===================================== */
-
+/* Project links */
 #projects .project-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-
-  gap: 14px 20px;
-
-  margin-top: auto;
-  padding-top: 20px;
-
-  border-top: 1px solid #283247;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;
+  margin-top: auto; padding-top: 20px; border-top: 1px solid #263B5B;
 }
-
 #projects .project-links a {
-  display: inline-flex;
-  align-items: center;
-
-  gap: 5px;
-
-  color: #f28c28;
-
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.5;
-
-  text-decoration: none;
-
-  transition: color 0.3s ease;
+  display: inline-flex; align-items: center; gap: 5px; color: var(--projects-blue);
+  font-size: 13px; font-weight: 600; line-height: 1.5; text-decoration: none;
+  transition: color .3s ease;
 }
+#projects .project-links a span { display: inline-block; font-size: 16px; transition: transform .3s ease; }
+#projects .project-links a:hover { color: var(--projects-blue-light); }
+#projects .project-links a:hover span { transform: translate(3px, -3px); }
 
-#projects .project-links a span {
-  display: inline-block;
-
-  font-size: 16px;
-
-  transition: transform 0.3s ease;
-}
-
-#projects .project-links a:hover {
-  color: #ffab52;
-}
-
-#projects .project-links a:hover span {
-  transform: translate(3px, -3px);
-}
-
-
-/* =====================================
-   9. EXPLORE MORE / HIDE BUTTON
-===================================== */
-
+/* Explore more / hide button */
 #projects .projects-toggle-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-
-  margin-top: 45px;
+  display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 45px;
 }
-
 #projects .projects-toggle-btn {
-  position: relative;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 12px;
-
-  min-width: 185px;
-  min-height: 52px;
-
-  padding: 14px 30px;
-
-  background: transparent;
-
-  color: #f28c28;
-
-  border: 1.5px solid #f28c28;
-  border-radius: 12px;
-
-  font-family: "Poppins", sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  gap: 12px; min-width: 185px; min-height: 52px; padding: 14px 30px;
+  background: transparent; color: var(--projects-blue);
+  border: 1.5px solid var(--projects-blue); border-radius: 12px;
+  font-family: "Poppins", sans-serif; font-size: 15px; font-weight: 600;
   cursor: pointer;
-
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: background .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease;
 }
-
 #projects .projects-toggle-btn:hover {
-  background: #f28c28;
-  color: #0b0f19;
-
-  transform: translateY(-4px);
-
-  box-shadow: 0 8px 24px
-    rgba(242, 140, 40, 0.25);
+  background: var(--projects-blue); color: #0A1428; transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(59,130,246,.22);
 }
+#projects .projects-toggle-btn:active { transform: translateY(0); }
+#projects .projects-toggle-btn svg { transition: transform .3s ease; }
+#projects .projects-toggle-btn[aria-expanded="false"]:hover svg { transform: translateY(3px); }
+#projects .projects-toggle-btn[aria-expanded="true"]:hover svg { transform: translateY(-3px); }
 
-#projects .projects-toggle-btn:active {
-  transform: translateY(0);
-}
-
-#projects .projects-toggle-btn svg {
-  transition: transform 0.3s ease;
-}
-
-/* Explore More arrow */
-
-#projects
-  .projects-toggle-btn[aria-expanded="false"]:hover
-  svg {
-  transform: translateY(3px);
-}
-
-/* Hide arrow */
-
-#projects
-  .projects-toggle-btn[aria-expanded="true"]:hover
-  svg {
-  transform: translateY(-3px);
-}
-
-
-/* =====================================
-   10. ADDITIONAL PROJECTS ANIMATION
-===================================== */
-
-#projects .extra-project {
-  animation: showExtraProject 0.5s ease both;
-}
-
+/* Additional projects animation */
+#projects .extra-project { animation: showExtraProject .5s ease both; }
 @keyframes showExtraProject {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
+#projects .extra-project:hover { animation-fill-mode: backwards; }
 
-/* Allow hover effects after animation */
-
-#projects .extra-project:hover {
-  animation-fill-mode: backwards;
-}
-
-
-/* =====================================
-   11. VIDEO MODAL
-===================================== */
-
+/* Video modal */
 #projects .portfolio-demo-dialog {
-  width: min(960px, calc(100vw - 24px));
-
-  max-width: none;
-  max-height: calc(100vh - 32px);
-
-  margin: auto;
-  padding: 0;
-
-  background: #141b29;
-  color: #f5f5f5;
-
-  border: 1px solid #283247;
-  border-radius: 16px;
-
-  box-shadow: 0 24px 80px
-    rgba(0, 0, 0, 0.45);
-
-  overflow: auto;
+  width: min(960px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 32px);
+  margin: auto; padding: 0; background: var(--projects-card); color: var(--projects-text);
+  border: 1px solid #344B6B; border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.45); overflow: auto;
 }
-
-#projects .portfolio-demo-dialog::backdrop {
-  background: rgba(5, 5, 8, 0.82);
-  backdrop-filter: blur(6px);
-}
-
-#projects .demo-dialog-content {
-  padding: 18px;
-}
-
+#projects .portfolio-demo-dialog::backdrop { background: rgba(5,5,5,.84); backdrop-filter: blur(6px); }
+#projects .demo-dialog-content { padding: 18px; }
 #projects .demo-dialog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 12px;
-  margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;
 }
-
 #projects .demo-dialog-header h3 {
-  margin: 0;
-
-  font-family: "Poppins", sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-
-  color: #f5f5f5;
+  margin: 0; font-family: "Poppins", sans-serif; font-size: 18px;
+  font-weight: 600; color: var(--projects-text);
 }
-
 #projects .demo-close-button {
-  padding: 8px 16px;
-
-  background: #202a3b;
-  color: #f5f5f5;
-
-  border: 1px solid #303b50;
-  border-radius: 8px;
-
-  cursor: pointer;
-
-  font-family: "Inter", sans-serif;
-  font-size: 14px;
-
-  transition: all 0.3s ease;
+  padding: 8px 16px; background: #172B4A; color: var(--projects-text);
+  border: 1px solid #344B6B; border-radius: 8px; cursor: pointer;
+  font-family: "Inter", sans-serif; font-size: 14px; transition: all .3s ease;
 }
-
 #projects .demo-close-button:hover {
-  background: #f28c28;
-  border-color: #f28c28;
-  color: #0b0f19;
+  background: var(--projects-blue); border-color: var(--projects-blue); color: #0A1428;
 }
-
 #projects .project-demo-video {
-  display: block;
-
-  width: 100%;
-  max-height: 68vh;
-  aspect-ratio: 16 / 9;
-
-  background: #000;
-  border-radius: 10px;
-
-  object-fit: contain;
+  display: block; width: 100%; max-height: 68vh; aspect-ratio: 16 / 9;
+  background: #000; border-radius: 10px; object-fit: contain;
 }
-
 #projects .demo-external-link {
-  display: inline-block;
-
-  margin-top: 14px;
-
-  color: #f28c28;
-
-  font-size: 14px;
-  font-weight: 500;
-
-  transition: color 0.3s ease;
+  display: inline-block; margin-top: 14px; color: var(--projects-blue);
+  font-size: 14px; font-weight: 500; transition: color .3s ease;
 }
+#projects .demo-external-link:hover { color: var(--projects-blue-light); }
 
-#projects .demo-external-link:hover {
-  color: #ffab52;
-}
-
-
-/* =====================================
-   12. TABLET RESPONSIVE
-===================================== */
-
+/* Tablet responsive */
 @media (max-width: 992px) {
-  #projects .projects-grid {
-    gap: 20px;
-  }
-
-  #projects .project-details {
-    padding: 22px;
-  }
-
-  #projects .project-details h3 {
-    font-size: 19px;
-  }
-
-  #projects .project-links {
-    gap: 12px 16px;
-  }
-
-  #projects .project-links a {
-    font-size: 12px;
-  }
-
-  #projects .project-description {
-    font-size: 14px;
-  }
+  #projects .projects-grid { gap: 20px; }
+  #projects .project-details { padding: 22px; }
+  #projects .project-details h3 { font-size: 19px; }
+  #projects .project-links { gap: 12px 16px; }
+  #projects .project-links a { font-size: 12px; }
+  #projects .project-description { font-size: 14px; }
 }
 
-
-/* =====================================
-   13. MOBILE RESPONSIVE
-===================================== */
-
+/* Mobile responsive */
 @media (max-width: 768px) {
-  #projects .section-heading {
-    margin-bottom: 35px;
-  }
-
-  #projects .projects-intro {
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  #projects .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  #projects .project-card {
-    border-radius: 14px;
-  }
-
-  #projects .project-details {
-    padding: 22px;
-  }
-
-  #projects .project-details h3 {
-    font-size: 20px;
-  }
-
-  #projects .project-category {
-    font-size: 12px;
-  }
-
-  #projects .project-description {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  #projects .project-tags {
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-
-  #projects .project-tags span {
-    font-size: 11px;
-    padding: 7px 10px;
-  }
-
-  #projects .project-links {
-    gap: 12px 18px;
-  }
-
-  #projects .project-links a {
-    font-size: 13px;
-  }
-
-  #projects .projects-toggle-wrapper {
-    margin-top: 35px;
-  }
-
-  #projects .projects-toggle-btn {
-    min-width: 170px;
-    min-height: 48px;
-
-    padding: 12px 24px;
-
-    font-size: 14px;
-  }
-
-  #projects .demo-dialog-content {
-    padding: 12px;
-  }
-
-  #projects .demo-dialog-header h3 {
-    font-size: 15px;
-  }
-
-  #projects .demo-close-button {
-    padding: 7px 12px;
-    font-size: 13px;
-  }
+  #projects .section-heading { margin-bottom: 35px; }
+  #projects .projects-intro { font-size: 14px; line-height: 1.7; }
+  #projects .projects-grid { grid-template-columns: 1fr; gap: 24px; }
+  #projects .project-card { border-radius: 14px; }
+  #projects .project-details { padding: 22px; }
+  #projects .project-details h3 { font-size: 20px; }
+  #projects .project-category { font-size: 12px; }
+  #projects .project-description { font-size: 14px; line-height: 1.8; }
+  #projects .project-tags { gap: 8px; margin-bottom: 20px; }
+  #projects .project-tags span { font-size: 11px; padding: 7px 10px; }
+  #projects .project-links { gap: 12px 18px; }
+  #projects .project-links a { font-size: 13px; }
+  #projects .projects-toggle-wrapper { margin-top: 35px; }
+  #projects .projects-toggle-btn { min-width: 170px; min-height: 48px; padding: 12px 24px; font-size: 14px; }
+  #projects .demo-dialog-content { padding: 12px; }
+  #projects .demo-dialog-header h3 { font-size: 15px; }
+  #projects .demo-close-button { padding: 7px 12px; font-size: 13px; }
 }
 
-
-/* =====================================
-   14. SMALL MOBILE
-===================================== */
-
+/* Small mobile */
 @media (max-width: 480px) {
-  #projects .project-details {
-    padding: 18px;
-  }
-
-  #projects .project-details h3 {
-    font-size: 18px;
-  }
-
-  #projects .project-status {
-    top: 10px;
-    right: 10px;
-
-    font-size: 10px;
-    padding: 6px 10px;
-  }
-
-  #projects .project-description {
-    font-size: 13px;
-  }
-
-  #projects .project-tags span {
-    padding: 6px 9px;
-    font-size: 11px;
-  }
-
-  #projects .project-links {
-    gap: 10px 14px;
-  }
-
-  #projects .project-links a {
-    font-size: 12px;
-  }
-
-  #projects .projects-toggle-btn {
-    min-width: 160px;
-    padding: 12px 22px;
-  }
+  #projects .project-details { padding: 18px; }
+  #projects .project-details h3 { font-size: 18px; }
+  #projects .project-status { top: 10px; right: 10px; font-size: 10px; padding: 6px 10px; }
+  #projects .project-description { font-size: 13px; }
+  #projects .project-tags span { padding: 6px 9px; font-size: 11px; }
+  #projects .project-links { gap: 10px 14px; }
+  #projects .project-links a { font-size: 12px; }
+  #projects .projects-toggle-btn { min-width: 160px; padding: 12px 22px; }
 }
 
-
-/* =====================================
-   15. ACCESSIBILITY
-===================================== */
-
+/* Accessibility */
 #projects .projects-toggle-btn:focus-visible,
 #projects .demo-close-button:focus-visible,
-#projects a:focus-visible {
-  outline: 2px solid #f28c28;
-  outline-offset: 4px;
-}
-
+#projects a:focus-visible { outline: 2px solid var(--projects-blue-light); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
-  #projects .project-card,
-  #projects .project-image img,
-  #projects .project-tags span,
-  #projects .project-links a,
-  #projects .projects-toggle-btn,
-  #projects .projects-toggle-btn svg {
+  #projects .project-card, #projects .project-image img, #projects .project-tags span,
+  #projects .project-links a, #projects .projects-toggle-btn, #projects .projects-toggle-btn svg {
     transition: none;
   }
-
-  #projects .extra-project {
-    animation: none;
-  }
-
-  #projects .project-card:hover,
-  #projects .projects-toggle-btn:hover {
-    transform: none;
-  }
+  #projects .extra-project { animation: none; }
+  #projects .project-card:hover, #projects .projects-toggle-btn:hover { transform: none; }
 }
